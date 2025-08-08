@@ -27,7 +27,7 @@ function Router() {
   }
 
   // Check if user is admin
-  if (!user?.isAdmin) {
+  if (!user || !user.isAdmin) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">

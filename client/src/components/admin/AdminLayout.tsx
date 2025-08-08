@@ -104,14 +104,14 @@ export default function AdminLayout({ children, title }: AdminLayoutProps) {
           <div className="mt-8 pt-6 border-t border-border">
             <div className="flex items-center px-4 py-3">
               <Avatar className="w-8 h-8">
-                <AvatarImage src={user?.profileImageUrl} alt="Admin" />
+                <AvatarImage src={user?.profileImageUrl || undefined} alt="Admin" />
                 <AvatarFallback>
-                  {user?.firstName?.[0]}{user?.lastName?.[0]}
+                  {user?.firstName?.[0] || 'A'}{user?.lastName?.[0] || 'D'}
                 </AvatarFallback>
               </Avatar>
               <div className="ml-3">
                 <p className="text-sm font-medium text-foreground">
-                  {user?.firstName} {user?.lastName}
+                  {user?.firstName || 'Admin'} {user?.lastName || 'User'}
                 </p>
                 <p className="text-xs text-muted-foreground">Administrator</p>
               </div>
