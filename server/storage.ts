@@ -41,6 +41,10 @@ export interface IStorage {
   getFavoritesByUser(userId: string): Promise<(Favorite & { translation: Translation })[]>;
   removeFavorite(id: string): Promise<void>;
   clearUserFavorites(userId: string): Promise<void>;
+  
+  // History operations
+  deleteTranslation(userId: string, translationId: string): Promise<void>;
+  clearUserHistory(userId: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -192,6 +196,15 @@ export class DatabaseStorage implements IStorage {
 
   async clearUserFavorites(userId: string): Promise<void> {
     await db.delete(favorites).where(eq(favorites.userId, userId));
+  }
+  
+  // History operations
+  async deleteTranslation(userId: string, translationId: string): Promise<void> {
+    await db.delete(translations).where(and(eq(translations.id, translationId), eq(translations.userId, userId)));
+  }
+
+  async clearUserHistory(userId: string): Promise<void> {
+    await db.delete(translations).where(eq(translations.userId, userId));
   }
 }
 

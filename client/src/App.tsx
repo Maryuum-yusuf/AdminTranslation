@@ -6,6 +6,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import AdminDashboard from "@/pages/admin-dashboard";
 import AdminTranslation from "@/pages/admin-translation";
+import AdminFavorites from "@/pages/admin-favorites";
+import AdminHistory from "@/pages/admin-history";
 import AdminUsers from "@/pages/admin-users";
 import AdminAnalytics from "@/pages/admin-analytics";
 import AdminSettings from "@/pages/admin-settings";
@@ -44,6 +46,8 @@ function Router() {
     <Switch>
       <Route path="/" component={AdminDashboard} />
       <Route path="/translation" component={AdminTranslation} />
+      <Route path="/favorites" component={AdminFavorites} />
+      <Route path="/history" component={AdminHistory} />
       <Route path="/users" component={AdminUsers} />
       <Route path="/analytics" component={AdminAnalytics} />
       <Route path="/settings" component={AdminSettings} />

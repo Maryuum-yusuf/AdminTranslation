@@ -15,7 +15,9 @@ import {
   Bell,
   Languages,
   LogOut,
-  MessageSquare
+  MessageSquare,
+  Heart,
+  History
 } from "lucide-react";
 
 interface AdminLayoutProps {
@@ -47,6 +49,8 @@ export default function AdminLayout({ children, title }: AdminLayoutProps) {
   const navigation = [
     { name: 'Dashboard', href: '/', icon: LayoutDashboard, current: location === '/' },
     { name: 'Translation', href: '/translation', icon: MessageSquare, current: location === '/translation' },
+    { name: 'Favorites', href: '/favorites', icon: Heart, current: location === '/favorites' },
+    { name: 'History', href: '/history', icon: History, current: location === '/history' },
     { name: 'Users', href: '/users', icon: Users, current: location === '/users' },
     { name: 'Analytics', href: '/analytics', icon: BarChart3, current: location === '/analytics' },
     { name: 'Settings', href: '/settings', icon: Settings, current: location === '/settings' },

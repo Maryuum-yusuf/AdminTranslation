@@ -118,10 +118,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.delete('/api/history/:id', isAuthenticated, async (req: any, res) => {
     try {
-      // Implementation for deleting specific history item
+      const { id } = req.params;
+      const userId = req.user.claims.sub;
+      await storage.deleteTranslation(userId, id);
       res.json({ message: "History item deleted" });
     } catch (error) {
+      console.error("Error deleting history item:", error);
       res.status(500).json({ message: "Failed to delete history item" });
+    }
+  });
+
+  app.delete('/api/history', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      await storage.clearUserHistory(userId);
+      res.json({ message: "All history cleared" });
+    } catch (error) {
+      console.error("Error clearing history:", error);
+      res.status(500).json({ message: "Failed to clear history" });
     }
   });
 
