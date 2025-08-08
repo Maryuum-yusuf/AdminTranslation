@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import AdminDashboard from "@/pages/admin-dashboard";
+import AdminTranslation from "@/pages/admin-translation";
 import AdminUsers from "@/pages/admin-users";
 import AdminAnalytics from "@/pages/admin-analytics";
 import AdminSettings from "@/pages/admin-settings";
@@ -42,6 +43,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={AdminDashboard} />
+      <Route path="/translation" component={AdminTranslation} />
       <Route path="/users" component={AdminUsers} />
       <Route path="/analytics" component={AdminAnalytics} />
       <Route path="/settings" component={AdminSettings} />

@@ -162,6 +162,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Alternative favorites endpoint that creates translation and favorite in one go
+  app.post('/api/favorites', isAuthenticated, async (req: any, res) => {
+    try {
+      const { original, translated, sourceLanguage, targetLanguage } = req.body;
+      const userId = req.user.claims.sub;
+      
+      // First create the translation
+      const translation = await storage.createTranslation({
+        userId,
+        originalText: original,
+        translatedText: translated,
+        sourceLanguage: sourceLanguage || 'so',
+        targetLanguage: targetLanguage || 'en'
+      });
+
+      // Add to favorites
+      const favorite = await storage.createFavorite({ userId, translationId: translation.id });
+      res.json({ 
+        message: "Added to favorites",
+        favorite: {
+          _id: favorite.id,
+          original_text: translation.originalText,
+          translated_text: translation.translatedText,
+          timestamp: favorite.createdAt
+        }
+      });
+    } catch (error) {
+      console.error("Error adding to favorites:", error);
+      res.status(500).json({ message: "Failed to add to favorites" });
+    }
+  });
+
   app.delete('/api/favorites/:id', isAuthenticated, async (req: any, res) => {
     try {
       const { id } = req.params;
